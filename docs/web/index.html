@@ -626,9 +626,9 @@
 <section class="hero" id="top">
   <div class="hero-inner">
     <div class="hero-copy">
-      <span class="pill"><span class="dot" aria-hidden="true"></span>visión de producto v0.1 · aprobada por el PO</span>
+      <span class="pill"><span class="dot" aria-hidden="true"></span>visión de producto v0.2 · aprobada por el PO</span>
       <h1>Herramientas que saben <span class="grad">interactuar con agentes</span></h1>
-      <p class="lead">AIF dota a las herramientas de software de una interfaz de interacción <strong>autodescriptiva, determinista y orientada a agentes</strong>: la herramienta comunica qué necesita y el agente sabe cómo continuar. La base técnica ya es funcional; el producto todavía no está completo.</p>
+      <p class="lead">Cuando un agente de IA usa una herramienta que no conoce, pierde tiempo adivinando qué datos necesita. AIF es una forma fija de que la propia herramienta se lo diga: qué falta, qué valores admite y qué se conservó. La base técnica ya funciona; el producto todavía no está completo.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#que-es">Comprender AIF
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"></path></svg>
@@ -692,13 +692,13 @@
     </div>
 
     <section id="que-es" class="section">
-      <div class="section-head"><span class="section-num" style="--num:#0f766e">1</span><h2 class="title">Qué es AIF</h2><a class="chip-repo" href="../PRODUCT.md">PRODUCT.md · visión v0.1</a></div>
-      <p class="sub">AIF — <em>Agent Interaction Forms</em> — dota a las herramientas de software de una interfaz de interacción autodescriptiva, determinista y orientada a agentes. La finalidad es que un agente pueda usar una herramienta sin descubrir constantemente cómo funciona, qué información necesita o cómo corregir una petición incorrecta: la propia herramienta se lo comunica de forma estructurada.</p>
+      <div class="section-head"><span class="section-num" style="--num:#0f766e">1</span><h2 class="title">Qué es AIF</h2><a class="chip-repo" href="../PRODUCT.md">PRODUCT.md · visión v0.2</a></div>
+      <p class="sub">AIF — <em>Agent Interaction Forms</em> — da a las herramientas de software una forma de explicarse ante un agente: qué datos necesitan, cuáles admiten y qué han recibido. La herramienta describe sus necesidades con reglas que no dependen de un modelo de IA.</p>
 
       <div class="prose">
         <h3>El problema</h3>
-        <p>Las herramientas tradicionales están diseñadas principalmente para ser utilizadas por personas. Cuando un agente necesita usarlas, frecuentemente tiene que consultar documentación, interpretar mensajes de error, descubrir parámetros, reconstruir peticiones y realizar invocaciones adicionales.</p>
-        <p>Eso introduce incertidumbre, consume contexto y aumenta el esfuerzo necesario para completar una operación. <strong>AIF propone que sea la herramienta, y no el agente, quien tenga la responsabilidad de describir sus necesidades de interacción.</strong></p>
+        <p>Muchas herramientas están diseñadas para personas. Si no explican lo que necesitan de una forma que el agente pueda interpretar, este puede tener que consultar documentación, interpretar errores y probar de nuevo.</p>
+        <p>Esto consume tiempo y contexto. <strong>AIF propone que la herramienta describa lo que necesita para que el agente pueda continuar.</strong></p>
       </div>
 
       <figure class="diagram">
@@ -766,10 +766,10 @@
 
           <rect class="box-soft" x="676" y="262" width="184" height="64" rx="10"></rect>
           <text class="t" x="692" y="286">Ejecutada</text>
-          <text class="s" x="692" y="306" style="fill:var(--ok-text)">datos completos desde el inicio</text>
+          <text class="s" x="692" y="306" style="fill:var(--ok-text)">datos completos y válidos</text>
           <path class="arrow" d="M650 294 H 664" marker-end="url(#ah5)"></path>
 
-          <text class="s" x="470" y="382">La herramienta describe; el agente no reconstruye.</text>
+          <text class="s" x="470" y="382">La herramienta describe; el agente puede continuar.</text>
         </svg>
         <figcaption>Mismo objetivo, misma herramienta. La diferencia es quién describe lo que falta y con qué formato.</figcaption>
       </figure>
@@ -792,7 +792,7 @@
         <div class="card">
           <span class="k">Información incompleta</span>
           <h3>Devuelve el formulario</h3>
-          <p>Indica qué información necesita, qué valores admite y qué datos válidos ya recibió. Nada se ejecutó.</p>
+          <p>Indica qué información necesita, qué valores admite y qué datos recibidos conserva. Nada se ejecutó.</p>
         </div>
         <div class="card">
           <span class="k">Información incorrecta</span>
@@ -813,60 +813,6 @@
         <p>El agente completa la información y vuelve a solicitar la operación. Si hubiera proporcionado todos los datos correctamente desde el principio, la operación se habría ejecutado en una única invocación.</p>
       </div>
 
-      <figure class="diagram">
-        <svg viewBox="0 0 880 380" role="img" aria-labelledby="d6-title d6-desc">
-          <title id="d6-title">Ciclo autodescriptivo: petición, formulario y continuación</title>
-          <desc id="d6-desc">El agente compone una petición con los datos disponibles. La herramienta comprueba datos, reglas y permisos en cada petición. Si los datos bastan, ejecuta. Si faltan o son incorrectos, devuelve un formulario estructurado con lo que falta y lo que conserva. El agente completa y reenvía la operación completa, sin sesión ni estado en el ejecutor.</desc>
-          <defs>
-            <marker id="ah6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="var(--muted)"></path></marker>
-            <marker id="ah6-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="var(--accent)"></path></marker>
-            <marker id="ah6-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="var(--guide)"></path></marker>
-          </defs>
-          <text class="lbl" x="20" y="22">EL AGENTE COMPONE</text>
-          <text class="lbl" x="300" y="22">LA HERRAMIENTA DECIDE</text>
-
-          <rect class="box-teal" x="20" y="50" width="190" height="92" rx="12"></rect>
-          <text class="t" x="36" y="76">1 · Petición</text>
-          <text class="s" x="36" y="98">todos los datos</text>
-          <text class="s" x="36" y="116">disponibles</text>
-
-          <rect class="box-blue" x="300" y="40" width="210" height="112" rx="12"></rect>
-          <text class="t" x="316" y="66">2 · Comprueba</text>
-          <text class="s" x="316" y="88">datos, reglas y permisos</text>
-          <text class="s" x="316" y="106">en cada petición</text>
-          <text class="m" x="316" y="132">aif · operation · input</text>
-
-          <path class="arrow-teal" d="M210 96 H 288" marker-end="url(#ah6-t)"></path>
-
-          <rect class="box-violet" x="640" y="50" width="220" height="92" rx="12"></rect>
-          <text class="t" x="656" y="76">3 · Ejecuta</text>
-          <text class="m" x="656" y="98" style="fill:var(--ok-text)">executed</text>
-          <text class="s" x="656" y="118">el efecto es del dominio</text>
-          <path class="arrow-teal" d="M510 82 H 628" marker-end="url(#ah6-t)"></path>
-          <text class="lbl" x="516" y="72">datos suficientes</text>
-
-          <rect class="box-amber" x="300" y="214" width="260" height="104" rx="12"></rect>
-          <text class="t" x="316" y="240">4 · Formulario</text>
-          <text class="s" x="316" y="260">qué falta, de qué tipo</text>
-          <text class="s" x="316" y="278">y qué valores admite</text>
-          <text class="m" x="316" y="302" style="fill:var(--guide-ink)">missing · fields · collected</text>
-          <path class="arrow-amber" d="M400 152 V 202" marker-end="url(#ah6-a)"></path>
-          <text class="lbl" x="412" y="182" style="fill:var(--guide-ink)">incompleta o incorrecta</text>
-
-          <rect class="box-teal" x="20" y="214" width="210" height="104" rx="12"></rect>
-          <text class="t" x="36" y="240">5 · El agente continúa</text>
-          <text class="s" x="36" y="260">compone la misma</text>
-          <text class="s" x="36" y="278">operación con el</text>
-          <text class="s" x="36" y="296">input completo</text>
-          <path class="arrow" d="M300 264 H 242" marker-end="url(#ah6)"></path>
-          <path class="arrow-teal" d="M125 214 V 144" marker-end="url(#ah6-t)"></path>
-          <text class="lbl" x="134" y="186">reenvía</text>
-
-          <text class="s" x="20" y="352">Sin sesión: el ejecutor no recuerda nada entre llamadas. Cada petición lleva todo el input y se revalida.</text>
-        </svg>
-        <figcaption>El ciclo se cierra con datos, no con una sesión: la respuesta describe la necesidad y el agente continúa.</figcaption>
-      </figure>
-
       <div class="note accent">
         <p><strong>Principio fundamental:</strong> una necesidad, una invocación siempre que la información disponible sea suficiente.</p>
       </div>
@@ -886,8 +832,8 @@
         <div class="card">
           <span class="k">Conceptual · pendiente de diseño</span>
           <h3>Integración externa</h3>
-          <p>Un ejecutable AIF actúa como intermediario entre el agente y una herramienta existente. Un archivo de definición describe las operaciones disponibles, la información necesaria, sus restricciones y cómo invocar la herramienta.</p>
-          <p>Permite adaptar herramientas sin modificar su código, siempre que dispongan de una interfaz invocable y sus resultados puedan interpretarse de forma fiable.</p>
+          <p>Un programa aparte, AIF CLI, se coloca entre el agente y una herramienta que ya existe. Un archivo de definición enumera las operaciones disponibles, los datos que necesita cada una y cómo invocar la herramienta.</p>
+          <p>Permite adaptar herramientas sin tocar su código, siempre que se puedan invocar desde fuera y sus resultados se puedan interpretar de forma fiable.</p>
         </div>
       </div>
 
@@ -1027,7 +973,7 @@
           <thead><tr><th>Componente</th><th>Estado</th></tr></thead>
           <tbody>
             <tr><td>AIF Core</td><td><span class="r-ok">Disponible</span> — implementación inicial en Go.</td></tr>
-            <tr><td>AIF Specification</td><td><span class="r-ok">Disponible</span> — contrato v0.2 aprobado; implementación en curso.</td></tr>
+            <tr><td>AIF Specification</td><td><span class="r-ok">Disponible</span> — contrato v0.2 definido y aprobado. La revisión v0.2.1 tiene el texto pendiente de revisión y no es una publicación.</td></tr>
             <tr><td>CLI de demostración</td><td><span class="r-ok">Disponible</span> — herramienta <code>aifdemo</code>.</td></tr>
             <tr><td>Pruebas de conformidad</td><td><span class="r-ok">Disponibles</span>.</td></tr>
             <tr><td>Prueba de concepto con ACM</td><td><span class="r-ok">Realizada</span>.</td></tr>
@@ -1042,7 +988,7 @@
       </div>
 
       <div class="note">
-        <p><strong>Producto en construcción.</strong> La base técnica existente permite continuar hacia el producto descrito, pero todavía no constituye el producto completo. Los beneficios cuantitativos en eficiencia y fiabilidad frente a otras interfaces no han quedado demostrados experimentalmente: el <a href="#experimento">experimento</a> se clasificó INCONCLUSO.</p>
+        <p><strong>Falta producto.</strong> Los beneficios cuantitativos en eficiencia y fiabilidad frente a otras interfaces no están demostrados: el <a href="#experimento">experimento</a> se clasificó INCONCLUSO.</p>
       </div>
     </section>
 
@@ -1124,7 +1070,7 @@ func main() {
           <ul>
             <li>Comprueba tamaño, profundidad, claves duplicadas, <code>aif</code>, versión, miembros de la raíz fuera del sobre y tipo de <code>operation</code> e <code>input</code>.</li>
             <li>Resuelve la operación y valida <code>Type</code>, <code>Allowed</code> y el hook <code>Validate</code> de cada campo; puede hacerlo de forma progresiva o exhaustiva e informa de todos los problemas detectados, sin prometer detección exhaustiva.</li>
-            <li>Aplica exclusividad, precedencia y omisión de sensibles; <code>collected</code> copia los campos conocidos presentes, no nulos, no sensibles y no rechazados, sin certificar su validez.</li>
+            <li>Aplica exclusividad, precedencia y omisión de sensibles; <code>collected</code> copia los campos conocidos presentes, no nulos, no sensibles y no rechazados.</li>
             <li>Serializa los miembros del resultado de forma determinista.</li>
           </ul>
         </div>
@@ -1148,7 +1094,7 @@ func main() {
 go test ./...                     <span class="comment"># biblioteca, conformidad y PoC</span></code></pre></div>
 
       <div class="note">
-        <p><strong>Nativa frente a externa.</strong> Esta sección cubre la <em>integración nativa</em>: la biblioteca entra en el ejecutable de la aplicación y no hay intermediario. La <em>integración externa</em> — un ejecutable AIF que adapta herramientas existentes mediante un archivo de definición — está <strong>pendiente de diseño</strong>: no tiene sintaxis publicada y esta página no la inventa. Su responsabilidad está descrita en <a href="#modalidades">las dos modalidades</a>.</p>
+        <p><strong>Nativa frente a externa.</strong> Esta sección cubre la integración nativa: la biblioteca entra en el ejecutable y no hay intermediario. La externa sigue pendiente de diseño y no tiene sintaxis publicada; su responsabilidad está en <a href="#modalidades">las dos modalidades</a>.</p>
       </div>
     </section>
 
@@ -1210,7 +1156,7 @@ AIF_DEMO_STORE=/tmp/observaciones.jsonl \
       <p class="sub">La prueba de concepto (PoC) conecta la biblioteca con el adaptador real de ACM y usa una memoria temporal. No cambia las reglas de ACM ni toca la memoria de producción: trabaja con una copia intacta y ejecuta la operación <code>learning</code> en un proceso separado.</p>
 
       <div class="prose">
-        <p>El <code>acmpoc</code> de esta PoC ejercita el perfil CLI de AIF (el mismo mecanismo que usará la futura integración externa, aún sin sintaxis decidida). AIF decide el sobre, la estructura de campos y el conjunto cerrado de <code>confidence</code>; ACM conserva su validación, su deduplicación por contenido (<code>content_hash</code>), la idempotencia de <code>form_id</code>, el ETag y las transacciones. El <code>outcome</code> es la respuesta de ACM, sin reinterpretar.</p>
+        <p>El <code>acmpoc</code> de esta PoC ejercita el perfil CLI de AIF. La integración externa sigue pendiente de diseño. AIF decide el sobre, la estructura de campos y el conjunto cerrado de <code>confidence</code>; ACM conserva su validación, su deduplicación por contenido (<code>content_hash</code>), la idempotencia de <code>form_id</code>, el ETag y las transacciones. El <code>outcome</code> es la respuesta de ACM, sin reinterpretar.</p>
       </div>
 
       <div class="table-wrap">
@@ -1910,11 +1856,11 @@ go test ./conformance/ -run TestConformance -v</code></pre></div>
       <div class="cards c2">
         <div class="card">
           <h3><a href="../PRODUCT.md">PRODUCT.md</a></h3>
-          <p>Visión de producto v0.1 aprobada por el PO: qué es AIF, qué problema resuelve, cómo funciona, las dos modalidades, los componentes y el estado actual.</p>
+          <p>Visión de producto v0.2 aprobada por el PO: qué es AIF, qué problema resuelve, cómo funciona, las dos modalidades, los componentes y el estado actual.</p>
         </div>
         <div class="card">
           <h3><a href="../SPECIFICATION.md">SPECIFICATION.md</a></h3>
-          <p>Contrato AIF v0.2.1, evolución v0.2 aprobada por el PO el 2026-11-26; implementación en curso, sin publicación. Norma de §§1–7 y 9–10; ejemplos en §8; trazabilidad y decisiones en §§11–12. v0.1.1 queda como contrato histórico.</p>
+          <p>Contrato AIF v0.2.1: evolución v0.2 autorizada por el PO, sin publicación; el texto v0.2.1 está pendiente de revisión. Norma de §§1–7 y 9–10; ejemplos en §8; trazabilidad y decisiones en §§11–12. v0.1.1 queda como contrato histórico.</p>
         </div>
         <div class="card">
           <h3><a href="../PRD.md">PRD.md</a></h3>
@@ -1953,14 +1899,14 @@ go test ./conformance/ -run TestConformance -v</code></pre></div>
           <li><a href="../../handle.go">handle.go</a> — parseo, límites, validación, precedencia y ejecución.</li>
           <li><a href="../../response.go">response.go</a> — serialización de cada resultado.</li>
           <li><a href="../../cmd/aifdemo/main.go">cmd/aifdemo/main.go</a> — perfil CLI completo y códigos de salida.</li>
-          <li><a href="../../conformance/fixtures/CJ-01.json">conformance/fixtures/</a> — matriz CJ-01…CJ-13 en JSON.</li>
+          <li><a href="../../conformance/fixtures/CJ-01.json">conformance/fixtures/</a> — matriz CJ-01…CJ-14 en JSON.</li>
           <li><a href="../../poc/acm/run.sh">poc/acm/run.sh</a> — PoC aislada con ACM y sus cuatro escenarios.</li>
           <li><a href="../../llms.txt">llms.txt</a> — catálogo enlazable para agentes.</li>
         </ul>
       </div>
 
       <div class="note">
-        <p><strong>Versiones.</strong> Contrato <code>aif: "0.2"</code>; especificación v0.2.1; implementación en curso. v0.1.1 queda como contrato histórico implementado. Esta página documenta ese estado y no anticipa versiones futuras: la idempotencia del núcleo, las sesiones y los perfiles HTTP quedan fuera del contrato.</p>
+        <p><strong>Versiones.</strong> Contrato <code>aif: "0.2"</code>; especificación v0.2.1 pendiente de revisión y biblioteca Go disponible. v0.1.1 queda como contrato histórico implementado. La idempotencia del núcleo, las sesiones y los perfiles HTTP quedan fuera del contrato.</p>
       </div>
 
       <div class="next" style="display:grid;gap:18px;margin-top:26px;padding:22px;border-radius:var(--radius);border:1px solid color-mix(in srgb, var(--accent) 26%, var(--border));background:linear-gradient(120deg,color-mix(in srgb, var(--accent) 8%, var(--bg-elev)),var(--bg-elev) 60%);box-shadow:var(--shadow)">
@@ -2000,7 +1946,7 @@ go test ./conformance/ -run TestConformance -v</code></pre></div>
       <a href="../../CHANGELOG.md">CHANGELOG</a>
       <a href="https://github.com/fred66sp/agent-interaction-forms">GitHub</a>
     </nav>
-    <p class="footer-note">Documentación estática: sin tipografías, scripts ni peticiones externas. Visión: <code>docs/PRODUCT.md</code> v0.1. Fuente normativa del contrato: <code>docs/SPECIFICATION.md</code> v0.2.1. Esta página resume ambas y no las amplía.</p>
+    <p class="footer-note">Documentación estática con scripts locales, sin tipografías ni peticiones externas. Visión: <code>docs/PRODUCT.md</code> v0.2. Fuente normativa del contrato: <code>docs/SPECIFICATION.md</code> v0.2.1. Esta página resume ambas y no las amplía.</p>
   </div>
 </footer>
 
