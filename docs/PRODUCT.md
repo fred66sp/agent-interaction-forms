@@ -28,7 +28,7 @@ El funcionamiento se basa en tres situaciones habituales:
 
 - **Información completa:** la herramienta ejecuta directamente la operación.
 - **Información incompleta:** la herramienta devuelve un formulario contextual indicando qué información necesita.
-- **Información incorrecta:** la herramienta identifica todos los errores detectados, conserva los datos conocidos no sensibles y no rechazados e indica cómo continuar. La conservación evita reenviar datos, pero no certifica que sean válidos.
+- **Información incorrecta:** la herramienta identifica todos los errores detectados, conserva los datos conocidos no sensibles y no rechazados e indica cómo continuar. La conservación ayuda a reconstruir los valores, pero la continuación exige reenviar el `input` completo —la conservación no certifica que los valores sean válidos.
 
 El formulario no es una interfaz gráfica. Es una respuesta estructurada que el agente puede interpretar directamente.
 

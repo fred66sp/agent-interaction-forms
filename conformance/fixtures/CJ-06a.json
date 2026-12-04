@@ -14,7 +14,7 @@
     "echo_operation": true,
     "must": ["message", "code"],
     "must_not": ["outcome", "missing", "invalid", "fields", "collected"],
-    "message": "el almacenamiento rechazó la escritura; estado desconocido, la observación no queda registrada",
+    "message": "el almacenamiento rechazó la escritura; estado desconocido",
     "code": "storage_unavailable",
     "writes": 0
   }

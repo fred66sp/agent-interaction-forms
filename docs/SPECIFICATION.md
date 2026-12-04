@@ -462,7 +462,7 @@ El consumidor reenvía `collected` (§5, C-02) con el campo corregido:
 
 ```json
 {"aif":"0.2","operation":"record_observation","result":"failed",
- "message":"el almacenamiento rechazó la escritura; estado desconocido, la observación no queda registrada",
+ "message":"el almacenamiento rechazó la escritura; estado desconocido",
  "code":"storage_unavailable"}
 ```
 

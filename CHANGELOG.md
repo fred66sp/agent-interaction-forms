@@ -43,6 +43,19 @@ al publicar; la historia de cada cambio, commit a commit, vive en Git.
 
 ### Documentación
 
+- docs: corregir la ambigüedad del ejemplo `failed` (§8.7, CJ-06a y CLI de
+  referencia) — el mensaje afirmaba «estado desconocido» y «la observación no
+  queda registrada», que no son compatibles; se conserva solo el estado
+  desconocido que §3.4 exige reportar, evitando que el consumidor dé por seguro
+  un reintento sin garantía de idempotencia (§5 C-05).
+- docs: alinear `docs/PRODUCT.md` y README con §5 C-01/C-02 — la conservación de
+  valores en `collected` ayuda a reconstruir el `input`, pero la continuación
+  exige reenviarlo completo, y `collected` excluye además de los sensibles los
+  campos desconocidos, nulos y rechazados.
+- docs: alinear `EXPERIMENT-RUNBOOK.md` §1.3 con EXPERIMENT.md — temperatura no
+  configurable o revisión no inmutable detienen la medición (incompleta, PRD
+  §7) en lugar de solo anotarse.
+
 - docs: consolidación conceptual y documental de AIF según el encargo del PO —
   `docs/PRODUCT.md` v0.1 incorporado como fuente canónica de visión; README
   simplificado como puerta de entrada (producto antes que detalles técnicos);

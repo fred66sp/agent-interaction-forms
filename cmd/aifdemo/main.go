@@ -176,7 +176,7 @@ type recordEntry struct {
 // tell whether the write completed, so it is never reported as executed.
 func storageFailure() error {
 	return aif.DomainError{
-		Message: "el almacenamiento rechazó la escritura; estado desconocido, la observación no queda registrada",
+		Message: "el almacenamiento rechazó la escritura; estado desconocido",
 		Code:    "storage_unavailable",
 	}
 }

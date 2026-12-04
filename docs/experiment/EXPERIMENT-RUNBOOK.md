@@ -21,7 +21,7 @@ Este runbook solo operacionaliza lo aprobado. No añade criterios. Lo que figura
 
 1. **Modelo.** `opencode models | grep 'nan/'` lista `nan/deepseek-v4-flash`. Fijar variante `medium`. Registrar versión de OpenCode y del cliente.
 2. **Telemetría.** Una sola llamada de prueba con el modelo. Confirmar que OpenCode registra tokens de entrada y de salida por respuesta. Si no hay contadores completos, la medición es incompleta (PRD §7): detener y avisar al PO.
-3. **Parámetros del modelo.** Anotar si la temperatura es configurable (usar 0 si lo es) y si existe una revisión inmutable del modelo. Registrar lo que no sea configurable.
+3. **Parámetros del modelo.** Anotar si la temperatura es configurable (usar 0 si lo es) y si existe una revisión inmutable del modelo. Si falta la configurabilidad de la temperatura o la revisión inmutable, la medición queda incompleta (EXPERIMENT.md; PRD §7): detener y avisar al PO.
 4. **ACM en Linux/WSL.** [Sin verificar] `acm.py` requiere Python ≥ 3.10, `db-ai` en `PATH`, `bash`, `sqlite3`, `flock`; `init.sh` los comprueba. El binario Windows de `db-ai` llevaba un parche en `sqlite.go` (`dsn()` para rutas `C:`): comprobar si el código fuente Linux lo necesita. Construir `db-ai` desde una copia del código (`go build ./cmd/db-ai`).
 5. **Fuente de ACM.** `database-virtual-filesystem/examples/agent-continuity` (adaptador `tools/acm.py`, `init.sh`, `tools/content-hash.py`).
 

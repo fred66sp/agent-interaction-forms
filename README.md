@@ -9,7 +9,8 @@ autodescriptiva, determinista y orientada a agentes: la herramienta comunica de
 forma estructurada qué necesita, qué admite y cómo continuar, en lugar de obligar
 al agente a descubrirlo. Cubre tres situaciones: **información completa** (se
 ejecuta), **incompleta** (formulario contextual) e **incorrecta** (se identifican
-los errores, se conservan los valores no sensibles aportados y se indica cómo seguir).
+los errores, se conservan los valores aportados que son conocidos, no sensibles y
+no rechazados, y se indica cómo seguir).
 No es un agente, un orquestador, un gestor de workflows ni un sistema de formularios
 gráficos, ni sustituye la lógica de negocio; el dominio conserva la autoridad sobre
 sus operaciones, permisos y reglas.
