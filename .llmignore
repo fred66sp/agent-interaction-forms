@@ -4,7 +4,6 @@
 .run/orchestrator-runner.json
 
 # Memoria ACM del proyecto: el agente no la manipula por fichero; todo acceso
-# legítimo pasa por el montaje db-ai (alias agent-interaction-forms, rw).
-# Guarda activa con el plugin opencode-ignore-file instalado globalmente;
-# sin él, vale la convención.
+# legítimo pasa por su interfaz `acm`. Guarda activa con el plugin
+# opencode-ignore-file instalado globalmente; sin él, vale la convención.
 .agent-memory/

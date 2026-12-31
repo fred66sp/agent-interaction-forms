@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Lanza el servidor estático de la documentación web (docs/web) en 127.0.0.1:8891.
+# Lanza el servidor estático de la documentación web (docs/web) en 127.0.0.1:8770.
 # Servicio local, solo para revisión en destino; pid y log en .run/. Se detiene con
 # `./serve-web.sh stop`.
 set -u
 cd "$(dirname "$0")"
-PORT=8891
+PORT=8770
 PIDFILE=.run/serve-web.pid
 LOG=.run/serve-web.log
 

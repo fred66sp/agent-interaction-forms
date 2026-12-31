@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Lanza la superficie web del tablero tasks-ai en 127.0.0.1:8890 (settings.json http).
+# Lanza la superficie web del tablero tasks-ai en 127.0.0.1:8896 (settings.json http).
 # Servicio local, solo para revisión interactiva; pid y log en .run/. Se detiene con
 # `./serve.sh stop`.
 set -u
@@ -30,8 +30,8 @@ mkdir -p .run
 ./.tasks-ai/bin/tasks-ai serve >>"$LOG" 2>&1 &
 echo $! > "$PIDFILE"
 sleep 1
-if kill -0 "$(cat "$PIDFILE")" 2>/dev/null && curl -sf -o /dev/null "http://127.0.0.1:8890/"; then
-  echo "tablero en http://127.0.0.1:8890 (pid $(cat "$PIDFILE"), log $LOG)"
+if kill -0 "$(cat "$PIDFILE")" 2>/dev/null && curl -sf -o /dev/null "http://127.0.0.1:8896/"; then
+  echo "tablero en http://127.0.0.1:8896 (pid $(cat "$PIDFILE"), log $LOG)"
 else
   echo "falló el arranque; revisa $LOG"
   exit 1

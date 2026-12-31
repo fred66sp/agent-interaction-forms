@@ -1,0 +1,12 @@
+# Artefactos que no son documentación del repositorio: estado de la máquina.
+
+.opencode/
+.atl/
+.pi/
+.agent-memory/
+.run/
+.explanations/
+
+# Exportación generada desde el tablero; la fuente es la base.
+
+docs/decisions/

@@ -25,7 +25,7 @@ Desktop.ini
 .codegraph/
 .explanations/
 .impeccable/
-.pi/
+.pi/subagents.json
 .skills/
 
 # --- Tablero tasks-ai ----------------------------------------------------------
